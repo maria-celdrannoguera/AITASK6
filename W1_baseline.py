@@ -21,9 +21,19 @@ How to run:
 import cv2
 import numpy as np
 from imwatermark import WatermarkEncoder, WatermarkDecoder
+import os
+import sys
 
 
 np.random.seed(123) 
+
+image_path = sys.argv[1] if len(sys.argv) > 1 else 'input/foto.jpg'
+image_name = os.path.basename(image_path)
+
+OUTPUT_DIR = 'watermarked'
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+
 
 def insert(image, message):
     '''
@@ -64,10 +74,17 @@ def attack_noise(image, sigma):
     return np.clip(result, 0, 255).astype(np.uint8) # Clamp pixel values to [0, 255] and convert back to 8-bit unsigned integers
 
 
-image = cv2.imread('foto.jpg') # Load the input image 'foto.jpg' from disk as a BGR array
-image = cv2.resize(image, (256, 256)) # Resize the loaded image to a standard 256x256 resolution
+image = cv2.imread(image_path) # Load the input image
+if image is None:
+    sys.exit(f"Could not read the image: {image_path}")
+image = cv2.resize(image, (256, 256))  #Resize the loaded image to a standard 256x256 resolution
+
 message = list(np.random.randint(0, 2, 32)) # Generate a random 32-bit watermark payload
 marked_img = insert(image, message) # Embed the 32-bit watermark into the resized image
+
+out_path = os.path.join(OUTPUT_DIR, os.path.splitext(image_name)[0] + '_watermarked.png')
+cv2.imwrite(out_path, marked_img)
+
 
 psnr = cv2.PSNR(image, marked_img) # Compute Peak Signal-to-Noise Ratio (PSNR) between original and watermarked images
 print(f"PSNR: {psnr:.2f} dB")
@@ -80,3 +97,4 @@ for calidad in [90, 70, 50, 30]: # Iterate over four JPEG compression quality le
 for sigma in [2, 5, 10, 20]: # Iterate over four Gaussian noise standard deviations (sigma)
     atacada = attack_noise(marked_img, sigma) # Apply additive Gaussian noise attack to the watermarked image
     print(f"Sigma noise {sigma} -> BER = {ber(message, extract(atacada)):.3f}")
+    
