@@ -1,0 +1,14 @@
+numpy>=2.0
+Pillow>=10.0
+opencv-python>=4.8
+invisible-watermark>=0.2
+scikit-image>=0.22
+matplotlib>=3.8
+torch>=2.0
+
+# only needed to regenerate the PDF report
+reportlab>=4.0
+
+# optional heavy/legacy extras (flow degrades gracefully without them)
+# torchvision>=0.15
+# diffusers>=0.25

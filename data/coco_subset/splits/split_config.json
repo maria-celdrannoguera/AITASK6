@@ -1,0 +1,1 @@
+{"ratios": [0.7, 0.15, 0.15], "seed": 42, "counts": {"train": 20, "val": 5, "test": 5}, "note": "Small curated subset for a lightweight public repo; full COCO subset can be regenerated locally."}

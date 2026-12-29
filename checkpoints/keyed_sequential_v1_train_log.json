@@ -1,0 +1,79 @@
+{
+  "checkpoint": "/Users/mariaceldrannoguera/Desktop/ERASMUS/AI/AITASK6/models/checkpoints/keyed_sequential_v1.pth",
+  "device": "mps",
+  "args": {
+    "data_dir": "/Users/mariaceldrannoguera/Desktop/ERASMUS/AI/AITASK6/data/coco_subset",
+    "split": "train",
+    "epochs": 6,
+    "steps_per_epoch": 40,
+    "batch_size": 4,
+    "img_size": 256,
+    "lr": 0.001,
+    "img_weight": 3.0,
+    "msg2_weight": 0.35,
+    "seq3_prob": 0.2,
+    "max_images": 200,
+    "pretrained": "",
+    "output_name": "keyed_sequential_v1.pth",
+    "output_path": "",
+    "seed": 42,
+    "device": ""
+  },
+  "history": [
+    {
+      "loss": 0.541,
+      "mse": 0.001,
+      "psnr": 30.2788,
+      "acc1": 0.9297,
+      "acc2": 0.941,
+      "acc3": 0.2963,
+      "epoch": 1
+    },
+    {
+      "loss": 0.4829,
+      "mse": 0.001,
+      "psnr": 30.2157,
+      "acc1": 0.9467,
+      "acc2": 0.9471,
+      "acc3": 0.2621,
+      "epoch": 2
+    },
+    {
+      "loss": 0.3644,
+      "mse": 0.0011,
+      "psnr": 29.8076,
+      "acc1": 0.9807,
+      "acc2": 0.9867,
+      "acc3": 0.1859,
+      "epoch": 3
+    },
+    {
+      "loss": 0.3973,
+      "mse": 0.0011,
+      "psnr": 29.7633,
+      "acc1": 0.9334,
+      "acc2": 0.9381,
+      "acc3": 0.1744,
+      "epoch": 4
+    },
+    {
+      "loss": 0.4345,
+      "mse": 0.0012,
+      "psnr": 29.3226,
+      "acc1": 0.9492,
+      "acc2": 0.9635,
+      "acc3": 0.1859,
+      "epoch": 5
+    },
+    {
+      "loss": 0.4158,
+      "mse": 0.0011,
+      "psnr": 29.5967,
+      "acc1": 0.9656,
+      "acc2": 0.9717,
+      "acc3": 0.1592,
+      "epoch": 6
+    }
+  ],
+  "elapsed_sec": 43.3
+}
